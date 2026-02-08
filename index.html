@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Ranju ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(0,0,0,0.5);
+      padding: 42px 26px;
+      border-radius: 22px;
+      max-width: 540px;
+      width: 92%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+    }
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      opacity: 0.95;
+      margin-bottom: 30px;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 20px rgba(255,77,109,0.45);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(255,77,109,0.55);
+    }
+    .yes-message {
+      display: none;
+      margin-top: 26px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="card">
+    <h1>Ranju, will you be my forever?</h1>
+
+    <p>
+      From our little moments to the big ones that changed everything,  
+      you’ve become my favorite part of every day.  
+      Every day feels better with you in it.  
+      I love you.
+    </p>
+
+    <button onclick="sayYes()">Yes ❤️</button>
+
+    <div id="yesMessage" class="yes-message">
+      You just made me the happiest person alive, Ranju.  
+      I can’t wait to hold you close ❤️
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let confetti = [];
+    let animationRunning = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createConfetti() {
+      confetti = [];
+      for (let i = 0; i < 180; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 0.5 + 0.5,
+          color: `hsl(${Math.random() * 360}, 90%, 65%)`,
+          tilt: Math.random() * 10 - 5,
+        });
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((c) => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+      });
+      updateConfetti();
+    }
+
+    function updateConfetti() {
+      confetti.forEach((c) => {
+        c.y += c.d * 6;
+        c.x += Math.sin(c.tilt);
+        if (c.y > canvas.height) {
+          c.y = -10;
+          c.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    function animateConfetti() {
+      if (!animationRunning) return;
+      drawConfetti();
+      requestAnimationFrame(animateConfetti);
+    }
+
+    function sayYes() {
+      document.getElementById("yesMessage").style.display = "block";
+
+      if (!animationRunning) {
+        animationRunning = true;
+        createConfetti();
+        animateConfetti();
+      }
+
+      const message = encodeURIComponent("I clicked YES ❤️");
+      const phone = "61434985608"; // your WhatsApp number
+      window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+    }
+  </script>
+</body>
+</html>
